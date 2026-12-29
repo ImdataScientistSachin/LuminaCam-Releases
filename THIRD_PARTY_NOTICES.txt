@@ -1,0 +1,76 @@
+LuminaCam — Third-Party Software and Model Notices
+==================================================
+
+This file lists third-party open-source software and pretrained AI models
+used or bundled by LuminaCam.
+
+----------------------------------------------------------------------
+1. SCI (Self-Calibrated Illumination) — vis-opt-group/SCI
+   License: MIT License (from CVPR/LICENSE and TPAMI/LICENSE)
+   Copyright (c) 2022 Tengyu Ma
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+----------------------------------------------------------------------
+2. OpenCV YuNet Face Detector — opencv/opencv_zoo (Shiqi Yu / libfacedetection)
+   License: MIT License
+   Model: face_detection_yunet_2023mar.onnx (232,589 bytes)
+
+----------------------------------------------------------------------
+3. MediaPipe Selfie Segmenter & BlazeFace — google-ai-edge/mediapipe
+   License: Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+   Applies to both MediaPipe Tasks library code and pretrained TFLite weights
+   (selfie_segmenter.tflite, 256x256 square; blaze_face_short_range.tflite).
+
+----------------------------------------------------------------------
+4. SPAN Architecture & 2xNomosUni_span_multijpg_ldl Pretrained Weights
+   - Architecture: hongyuanyu/SPAN (Swift Parameter-free Attention Network)
+     License: Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+   - Pretrained Weights: 2xNomosUni_span_multijpg_ldl by Philip Hofmann (Phhofm / Phips)
+     Source: https://huggingface.co/Phips/2xNomosUni_span_multijpg_ldl
+     License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+     License URI: https://creativecommons.org/licenses/by/4.0/
+     Modifications: Structurally reparameterized (folded Conv3XC -> 3x3 eval_conv)
+     and exported to static 192x192 -> 384x384 FP32 ONNX for DirectML inference.
+
+----------------------------------------------------------------------
+5. UnityCaptureFilter (C++ DirectShow Filter Component Only)
+   Upstream: DenchiSoft/UnityCapture & schellingb/UnityCapture (Source/UnityCaptureFilter)
+   License: MIT License — Copyright (c) 2018 Bernhard Schelling
+   Note: Only the MIT-licensed DirectShow C++ filter is compiled (as
+   LuminaCamVirtualFilter64.dll). The zlib-licensed Unity C# plugin under
+   Assets/ is excluded and not distributed.
+
+----------------------------------------------------------------------
+6. Bundled Runtime Libraries & Packaging Runtimes:
+   - ONNX Runtime DirectML (microsoft/onnxruntime): MIT License
+   - OpenCV (opencv/opencv): Apache License, Version 2.0
+   - NumPy (numpy/numpy): BSD 3-Clause License
+   - Protocol Buffers (protocolbuffers/protobuf): BSD 3-Clause License
+   - pyvirtualcam (letmaik/pyvirtualcam): MIT License
+   - pywebview (r0x0r/pywebview): BSD 3-Clause License
+   - pythonnet / clr_loader / bottle / proxy_tools (WebView2 host bridge): MIT License
+   - Supporting Python dependencies (absl-py, flatbuffers, attrs, cffi, pycparser,
+     sympy, mpmath, coloredlogs, packaging): Apache-2.0 / MIT / BSD Licenses
+   - Python 3.12 Runtime: PSF License Version 2
+   - PyInstaller Bootloader (pyinstaller/pyinstaller): GPL-2.0 with Bootloader Exception
+   - NSIS Installer Runtime (Nullsoft Scriptable Install System): zlib/libpng License
+
+   Note: Pillow (MIT-CMU License) is used strictly at build time to generate
+   packaging/assets/luminacam.ico and is excluded from the shipped runtime bundle.

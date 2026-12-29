@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LuminaCam — Studio Optics for Everyday Laptop Webcams</title>
+  <meta name="description" content="Turn your dark, noisy built-in Windows laptop webcam into a crisp 30 FPS studio camera. 100% offline, hardware LED-off privacy, free for Windows." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LuminaCam — Studio Optics for Everyday Laptop Webcams" />
+  <meta property="og:description" content="Free Windows virtual camera that unlocks 30 FPS studio optics on everyday Intel UHD &amp; GTX laptops. 100% offline with hardware LED-off privacy." />
+  <meta property="og:url" content="https://imdatascientistsachin.github.io/LuminaCam-Releases/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LuminaCam — Studio Optics for Everyday Laptop Webcams" />
+  <meta name="twitter:description" content="Turn your dark, grainy built-in laptop webcam into a clean 30 FPS studio camera. 100% offline, free for Windows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2307090d' stroke='%232c3547' stroke-width='1.5'/><circle cx='16' cy='16' r='8.5' fill='none' stroke='%23f59e0b' stroke-width='2.2'/><circle cx='16' cy='16' r='2.8' fill='%2310b981'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Optical Calibration Ruler Hairline -->
+  <div class="calibration-rule" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="LuminaCam Home">
+        <span class="aperture-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <circle cx="12" cy="12" r="8" stroke="#f59e0b" stroke-width="2.1" />
+            <circle cx="12" cy="12" r="2.6" fill="#10b981" />
+          </svg>
+        </span>
+        <span class="wordmark">LuminaCam</span>
+        <span class="ver-pill" id="navVersion">v0.1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#viewfinder">Viewfinder</a>
+        <a href="#pipeline">Optical Engine</a>
+        <a href="#setup">3-Step Setup</a>
+        <a href="#pwyw">Pay What You Want</a>
+        <a id="navGithub" href="https://github.com/ImdataScientistSachin/LuminaCam-Releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- PRECISION CINEMA HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="telemetry-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>WINDOWS 10 / 11 x64</span>
+            <span class="sep">/</span>
+            <span>100% OFFLINE</span>
+            <span class="sep">/</span>
+            <span>HARDWARE LED-OFF PRIVACY</span>
+          </div>
+
+          <h1>
+            Studio optics.<br />
+            <span class="accent-text">Your built-in webcam.</span>
+          </h1>
+
+          <p class="hero-sub">
+            LuminaCam rescues dark, grainy, foggy laptop webcams in real time at <strong>30.0 FPS</strong> —
+            engineered for everyday Intel UHD &amp; GTX laptops. No RTX GPU, no account, zero cloud uploads.
+          </p>
+
+          <div class="cta-row">
+            <a id="btnDownloadPrimary" class="btn-primary" href="#pwyw">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Download Free for Windows</span>
+            </a>
+            <a class="btn-secondary" href="#pwyw">Pay What You Want</a>
+          </div>
+
+          <div class="meta-strip">
+            <span id="metaInstaller">LuminaCam-Setup-x64.exe · 96.4 MB · Free for Windows 10/11</span>
+            <span class="sep">·</span>
+            <span>Zoom · Google Meet · Teams · Discord · OBS</span>
+          </div>
+        </div>
+
+        <aside class="hero-spec-card" aria-label="Live Hardware Specifications">
+          <div class="spec-header">
+            <span>REFERENCE TELEMETRY</span>
+            <span class="spec-live">VERIFIED</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Frame Rate</dt>
+              <dd><strong>30.0 FPS</strong> <span>native 720p</span></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Face Rescue ISP</dt>
+              <dd><strong>17.8 ms</strong> <span>CPU AVX2</span></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Face Signal Gain</dt>
+              <dd><strong>+3.0 dB</strong> <span>SNR lift</span></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Cloud Traffic</dt>
+              <dd><strong>0 Bytes</strong> <span>100% local</span></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SHOWSTOPPER: 60 FPS ANIMATED OPTICAL SPLIT VIEWFINDER -->
+    <section id="viewfinder" class="section-viewfinder">
+      <div class="container">
+        <div class="vf-shell">
+          <div class="vf-bar">
+            <div class="vf-title">
+              <span class="led-live" id="vfStatusLed" aria-hidden="true"></span>
+              <span>OPTICAL SPLIT VIEWFINDER · DRAG DIVIDER TO COMPARE</span>
+            </div>
+            <div class="vf-controls">
+              <div class="scene-tabs" role="tablist" aria-label="Optical Scene Presets">
+                <button class="scene-btn is-active" data-scene="dim" role="tab" aria-selected="true" type="button">Dim Room</button>
+                <button class="scene-btn" data-scene="backlit" role="tab" aria-selected="false" type="button">Backlit</button>
+                <button class="scene-btn" data-scene="portrait" role="tab" aria-selected="false" type="button">Portrait</button>
+                <button class="scene-btn" data-scene="pause" role="tab" aria-selected="false" type="button">LED-Off Pause</button>
+              </div>
+              <button class="sweep-toggle is-on" id="btnAutoSweep" type="button" aria-pressed="true">
+                <span class="sweep-dot" aria-hidden="true"></span>
+                <span id="sweepLabel">AUTO-SWEEP</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="vf-stage" id="vfStage">
+            <canvas id="vfCanvas" width="1280" height="640" aria-label="Animated 60 FPS Before and After optical webcam comparison"></canvas>
+
+            <!-- Subtle camera reticle & HUD overlays -->
+            <div class="vf-tag vf-tag-left" id="vfLeftTag">RAW 720p UVC · 15 FPS · NOISE</div>
+            <div class="vf-tag vf-tag-right" id="vfRightTag">LUMINACAM ISP · 30.0 FPS · 17.8 ms</div>
+
+            <div class="vf-divider" id="vfDivider" role="slider" tabindex="0" aria-label="Before and After split divider" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
+              <span class="vf-knob" aria-hidden="true">&lsaquo; &rsaquo;</span>
+            </div>
+          </div>
+
+          <div class="vf-footer">
+            <span id="vfCaption">Autonomous optical sweep active — drag anywhere on the viewfinder to inspect grain removal &amp; shadow lift frame-by-frame.</span>
+            <span class="mono-dim" id="vfTimecode">TC 00:00:00:00 · DIRECTML READY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-STAGE REAL-TIME OPTICAL SIGNAL CHAIN -->
+    <section id="pipeline" class="section-block reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">REAL-TIME SIGNAL ARCHITECTURE</p>
+          <h2>How one noisy webcam frame becomes clean video in 17.8 ms.</h2>
+        </div>
+
+        <div class="chain-grid">
+          <article class="chain-card">
+            <div class="chain-top">
+              <span class="chain-idx">01</span>
+              <span class="chain-ms">UVC LOCK</span>
+            </div>
+            <h3>Factory-First Sensor Capture</h3>
+            <p>Unlocks true 30.0 FPS on dim-room sensors that normally throttle down to 15 FPS.</p>
+          </article>
+
+          <article class="chain-card">
+            <div class="chain-top">
+              <span class="chain-idx">02</span>
+              <span class="chain-ms">-44% CHROMA</span>
+            </div>
+            <h3>Single-Pass YCrCb Denoise</h3>
+            <p>Strips purple/green color blotches and milky lens fog without plastic skin smearing.</p>
+          </article>
+
+          <article class="chain-card">
+            <div class="chain-top">
+              <span class="chain-idx">03</span>
+              <span class="chain-ms">+3.0 dB SNR</span>
+            </div>
+            <h3>Face Optical Rescue &amp; YuNet</h3>
+            <p>Meters exposure strictly on your face core with optional DirectML 2x neural detail.</p>
+          </article>
+
+          <article class="chain-card">
+            <div class="chain-top">
+              <span class="chain-idx">04</span>
+              <span class="chain-ms">LED-OFF SAFE</span>
+            </div>
+            <h3>True Hardware Privacy</h3>
+            <p>Pause or click Close (X) and LuminaCam physically releases your webcam so the LED shuts off.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STEP NON-TECHNICAL SETUP + TRUST VERIFICATION -->
+    <section id="setup" class="section-block reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ZERO TERMINAL · ZERO PYTHON · 60-SECOND INSTALL</p>
+          <h2>Designed so anyone can use it on day one.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Click Install</h3>
+            <p>Run <code>LuminaCam-Setup-x64.exe</code>. The virtual camera driver installs automatically and displays a built-in Quick Start guide.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Pick LuminaCam</h3>
+            <p>Select <strong>LuminaCam Virtual Camera</strong> in Zoom, Google Meet, Teams, Discord, or OBS. <em>(Restart open meeting apps once after first install.)</em></p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Minimize or Close Cleanly</h3>
+            <p>Click <strong>Minimize (_)</strong> to keep it running during calls. Click <strong>Close (X)</strong> anytime to turn your webcam LED off immediately.</p>
+          </article>
+        </div>
+
+        <details class="verify-box">
+          <summary>Windows SmartScreen notice &amp; SHA-256 verification</summary>
+          <div class="verify-content">
+            <p>
+              Independent desktop installers may trigger Windows SmartScreen (<em>"Windows protected your PC"</em>)
+              until code-signing reputation builds. Click <strong>More info &rarr; Run anyway</strong>, or verify the
+              exact SHA-256 checksum first:
+            </p>
+            <div class="hash-bar">
+              <code id="sha256Display">536f4f590aba52b553d6a90f5a87018fbfe3c797f764a25a4e9d0093d0da899b</code>
+              <button class="btn-copy" id="btnCopyHash" type="button">Copy SHA-256</button>
+            </div>
+            <p class="verify-cmd">
+              PowerShell verification: <code>Get-FileHash .\LuminaCam-Setup-x64.exe -Algorithm SHA256</code>
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- PAY WHAT YOU WANT (BRAND-ONLY, INDIA + GLOBAL) -->
+    <section id="pwyw" class="section-block reveal">
+      <div class="container">
+        <div class="pwyw-shell">
+          <div class="pwyw-head">
+            <div>
+              <p class="eyebrow">FREE FOREVER · ZERO PAYWALL · FAIR VALUE</p>
+              <h2>Pay What You Want</h2>
+              <p class="pwyw-sub">
+                Download LuminaCam completely free forever for Windows — or pitch in any amount
+                to fund Windows Authenticode code signing and future 1080p/60fps studio packs.
+              </p>
+            </div>
+
+            <div class="currency-switch" role="group" aria-label="Choose Currency">
+              <button class="curr-btn is-active" id="btnCurrInr" data-currency="INR" type="button">India (₹ INR)</button>
+              <button class="curr-btn" id="btnCurrUsd" data-currency="USD" type="button">Global ($ USD)</button>
+            </div>
+          </div>
+
+          <div class="tier-grid" id="tierGrid" role="radiogroup" aria-label="Select Pay What You Want amount">
+            <button class="tier-card" data-tier="free" type="button" role="radio" aria-checked="false">
+              <span class="tier-tag">COMMUNITY</span>
+              <span class="tier-price" id="priceFree">₹0</span>
+              <span class="tier-desc">Full LuminaCam app, free forever, zero limits.</span>
+            </button>
+
+            <button class="tier-card" data-tier="coffee" type="button" role="radio" aria-checked="false">
+              <span class="tier-tag">TIP JAR</span>
+              <span class="tier-price" id="priceCoffee">₹99</span>
+              <span class="tier-desc">Helps cover hosting &amp; build automation.</span>
+            </button>
+
+            <button class="tier-card is-selected" data-tier="supporter" type="button" role="radio" aria-checked="true">
+              <span class="tier-tag tier-tag-amber">MOST POPULAR</span>
+              <span class="tier-price" id="priceSupporter">₹299</span>
+              <span class="tier-desc">Funds Windows Authenticode code signing.</span>
+            </button>
+
+            <button class="tier-card" data-tier="custom" type="button" role="radio" aria-checked="false">
+              <span class="tier-tag">FLEXIBLE</span>
+              <span class="tier-price" id="priceCustom">Custom</span>
+              <span class="tier-desc">Choose any amount you think is fair.</span>
+            </button>
+          </div>
+
+          <div class="pwyw-footer">
+            <div class="pwyw-cta-group">
+              <a id="btnPwywAction" class="btn-primary" href="#pwyw">Support ₹299 &amp; Download LuminaCam</a>
+              <a id="btnPwywFreeLink" class="btn-secondary" href="#pwyw">Or Download Free Directly</a>
+            </div>
+            <p class="pwyw-note" id="pwywProviderNote">
+              LuminaCam Core is free forever for Windows. Optional contributions fund Windows Authenticode code signing and future studio packs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>LuminaCam</strong> <span id="footerVersion">v0.1.0</span> · Free for Windows ·
+        100% Local AI · Hardware LED-Off Privacy
+      </div>
+      <div class="footer-links">
+        <a id="linkSecurity" href="https://github.com/ImdataScientistSachin/LuminaCam-Releases/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy</a>
+        <a id="linkNotices" href="https://github.com/ImdataScientistSachin/LuminaCam-Releases/blob/main/THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener noreferrer">Third-Party Notices</a>
+        <a id="linkChangelog" href="https://github.com/ImdataScientistSachin/LuminaCam-Releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+        <a id="linkChecksums" href="https://github.com/ImdataScientistSachin/LuminaCam-Releases/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- POST-DOWNLOAD QUICK START MODAL -->
+  <div class="modal-backdrop" id="downloadModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Downloading LuminaCam...</h3>
+        <button class="modal-close" id="btnCloseModal" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <p class="modal-note">
+        Double-click <code>LuminaCam-Setup-x64.exe</code> when ready, then select
+        <strong>LuminaCam Virtual Camera</strong> in Zoom, Google Meet, Teams, Discord, or OBS.
+      </p>
+      <div class="modal-actions">
+        <a class="btn-primary" id="btnDirectFallback" href="#pwyw">Click if download didn't start</a>
+        <a class="btn-secondary" href="#pwyw" id="btnModalPwyw">Pay What You Want</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
