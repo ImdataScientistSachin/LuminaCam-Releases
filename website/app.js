@@ -213,7 +213,7 @@
       return;
     }
 
-    actionBtn.textContent = "Support " + chosenLabel + " & Continue";
+    actionBtn.textContent = "Get LuminaCam Studio (" + chosenLabel + ") & Download";
     actionBtn.setAttribute("href", resolved.url);
     if (resolved.url.indexOf("http") === 0) {
       actionBtn.setAttribute("target", "_blank");

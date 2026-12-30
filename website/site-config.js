@@ -28,7 +28,7 @@ window.LUMINACAM_SITE = {
     razorpayPageUrl: "",
     razorpayCoffeeUrl: "",
     razorpaySupporterUrl: "",
-    polarUrl: "",
+    polarUrl: "https://buy.polar.sh/polar_cl_O6rcEKvzt5xMnbDtP1VqtlQik5vief4za2InN1qJEtp",
     gumroadPwywUrl: "",
     githubSponsorsUrl: "",
   },
