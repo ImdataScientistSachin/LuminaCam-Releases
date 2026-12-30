@@ -974,3 +974,77 @@ code {
     transition: none !important;
   }
 }
+
+/* Policy & Compliance Pages */
+.policy-main {
+  padding: 56px 0 80px;
+}
+
+.policy-shell {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--rack);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 36px;
+}
+
+.policy-shell h1 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+}
+
+.policy-updated {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.policy-shell h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 26px 0 8px;
+  color: var(--text);
+}
+
+.policy-shell p,
+.policy-shell li {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.policy-shell ul {
+  padding-left: 20px;
+  margin-bottom: 14px;
+}
+
+.policy-shell a {
+  color: var(--amber);
+}
+
+.policy-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 14px;
+}
+
+.policy-table th,
+.policy-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-dim);
+}
+
+.policy-table th {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}

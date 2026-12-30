@@ -114,9 +114,11 @@
 
   // Pay What You Want (Auto-detect India timezone for INR default, switchable to USD)
   const sup = cfg.support || {};
-  const hasAnySupportUrl = Boolean(
-    sup.razorpayPageUrl || sup.polarUrl || sup.gumroadPwywUrl || sup.githubSponsorsUrl
+  const hasInrCheckout = Boolean(
+    sup.razorpayPageUrl || sup.razorpayCoffeeUrl || sup.razorpaySupporterUrl
   );
+  const hasUsdCheckout = Boolean(sup.polarUrl || sup.gumroadPwywUrl || sup.githubSponsorsUrl);
+  const hasAnySupportUrl = hasInrCheckout || hasUsdCheckout;
   const tz =
     (Intl.DateTimeFormat && Intl.DateTimeFormat().resolvedOptions().timeZone) || "";
   let currency = tz.indexOf("Kolkata") !== -1 || tz.indexOf("Calcutta") !== -1 ? "INR" : "USD";
@@ -126,6 +128,34 @@
     INR: { free: "₹0", coffee: "₹99", supporter: "₹299", custom: "Custom ₹" },
     USD: { free: "$0", coffee: "$5", supporter: "$15", custom: "Custom $" },
   };
+  const POLAR_CENTS = { coffee: 500, supporter: 1500 };
+
+  function withPolarAmount(baseUrl, tier) {
+    if (!baseUrl || !POLAR_CENTS[tier]) return baseUrl;
+    const sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
+    return baseUrl + sep + "amount=" + POLAR_CENTS[tier];
+  }
+
+  function resolveCheckout(curr, tier) {
+    if (curr === "INR") {
+      if (tier === "coffee" && sup.razorpayCoffeeUrl) {
+        return { url: sup.razorpayCoffeeUrl, provider: "razorpay" };
+      }
+      if (tier === "supporter" && sup.razorpaySupporterUrl) {
+        return { url: sup.razorpaySupporterUrl, provider: "razorpay" };
+      }
+      if (sup.razorpayPageUrl) return { url: sup.razorpayPageUrl, provider: "razorpay" };
+      if (sup.polarUrl) return { url: withPolarAmount(sup.polarUrl, tier), provider: "polar" };
+      if (sup.gumroadPwywUrl) return { url: sup.gumroadPwywUrl, provider: "gumroad" };
+      if (sup.githubSponsorsUrl) return { url: sup.githubSponsorsUrl, provider: "github" };
+      return { url: "", provider: "" };
+    }
+    if (sup.polarUrl) return { url: withPolarAmount(sup.polarUrl, tier), provider: "polar" };
+    if (sup.gumroadPwywUrl) return { url: sup.gumroadPwywUrl, provider: "gumroad" };
+    if (sup.githubSponsorsUrl) return { url: sup.githubSponsorsUrl, provider: "github" };
+    if (sup.razorpayPageUrl) return { url: sup.razorpayPageUrl, provider: "razorpay" };
+    return { url: "", provider: "" };
+  }
 
   function updatePwywUi() {
     const prices = TIER_MAP[currency];
@@ -147,6 +177,25 @@
 
     const actionBtn = document.getElementById("btnPwywAction");
     if (!actionBtn) return;
+
+    const resolved = resolveCheckout(currency, selectedTier);
+    if (resolved.provider === "razorpay") {
+      setText(
+        "pwywProviderNote",
+        "Secured by Razorpay (UPI · Cards · NetBanking) under LuminaCam. Direct free download is always available below."
+      );
+    } else if (resolved.provider === "polar") {
+      setText(
+        "pwywProviderNote",
+        "Secured by Polar (Global Cards · Apple Pay · Automatic VAT/Tax). Direct free download is always available below."
+      );
+    } else {
+      setText(
+        "pwywProviderNote",
+        "LuminaCam Core is free forever for Windows. Optional contributions fund Windows Authenticode code signing and future studio packs."
+      );
+    }
+
     if (selectedTier === "free") {
       actionBtn.textContent = "Download LuminaCam Free (" + prices.free + ")";
       actionBtn.setAttribute("href", downloadUrl);
@@ -156,12 +205,7 @@
     }
 
     const chosenLabel = prices[selectedTier];
-    const checkoutUrl =
-      currency === "INR"
-        ? sup.razorpayPageUrl || sup.polarUrl || sup.gumroadPwywUrl || sup.githubSponsorsUrl || ""
-        : sup.polarUrl || sup.gumroadPwywUrl || sup.githubSponsorsUrl || sup.razorpayPageUrl || "";
-
-    if (!checkoutUrl) {
+    if (!resolved.url) {
       actionBtn.textContent = "Free During v0.1 Launch — Download (" + prices.free + ")";
       actionBtn.setAttribute("href", downloadUrl);
       actionBtn.removeAttribute("target");
@@ -170,8 +214,8 @@
     }
 
     actionBtn.textContent = "Support " + chosenLabel + " & Continue";
-    actionBtn.setAttribute("href", checkoutUrl);
-    if (checkoutUrl.indexOf("http") === 0) {
+    actionBtn.setAttribute("href", resolved.url);
+    if (resolved.url.indexOf("http") === 0) {
       actionBtn.setAttribute("target", "_blank");
       actionBtn.setAttribute("rel", "noopener noreferrer");
     }
@@ -194,7 +238,7 @@
   const actionBtn = document.getElementById("btnPwywAction");
   if (actionBtn) {
     actionBtn.addEventListener("click", function () {
-      if (selectedTier === "free" || !hasAnySupportUrl) setTimeout(openModal, 220);
+      setTimeout(openModal, 250);
     });
   }
 

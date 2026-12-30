@@ -21,11 +21,13 @@ window.LUMINACAM_SITE = {
   afterImageUrl: "",
 
   // Pay What You Want checkout links (brand-safe: keeps personal banking details private).
-  // Leave empty for a 100% Free-Only launch; add links anytime later to activate voluntary contributions.
-  // India: create a free Razorpay Payment Page under brand name "LuminaCam" with a custom INR amount field.
-  // International: create a free Polar (polar.sh) or Gumroad Pay What You Want page or GitHub Sponsors.
+  // Leave empty for a 100% Free-Only launch; paste your Razorpay and/or Polar links anytime.
+  // India (INR): Razorpay Payment Page ("Customer Decides Amount" under brand name "LuminaCam").
+  // Global (USD): Polar (polar.sh) Custom-price Checkout Link (auto pre-fills $5 / $15 via ?amount=).
   support: {
     razorpayPageUrl: "",
+    razorpayCoffeeUrl: "",
+    razorpaySupporterUrl: "",
     polarUrl: "",
     gumroadPwywUrl: "",
     githubSponsorsUrl: "",
